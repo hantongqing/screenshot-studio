@@ -7,6 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Orange Snap",
   description: "简洁实用的截图美化工具，让截图变得更美✨",
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.png` },
 };
 
 export default function RootLayout({
@@ -19,8 +20,12 @@ export default function RootLayout({
       <body>
         {children}
         <Toaster position="bottom-right" richColors />
-        <Analytics />
-        <SpeedInsights />
+        {process.env.NEXT_PUBLIC_STATIC_DEMO !== "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

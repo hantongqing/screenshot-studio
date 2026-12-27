@@ -2,7 +2,7 @@
 
 import { Github } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ColorExtractionService } from "@/lib/color-extraction-service";
+import { extractImagePalette } from "@/lib/color-extraction-service";
 import { ImagePreview } from "./image-preview";
 import { PerspectivePanel } from "./perspective-panel";
 import { SettingsPanel } from "./settings-panel";
@@ -58,27 +58,17 @@ export function ScreenshotBeautifier() {
     return () => document.removeEventListener("paste", handlePaste);
   }, [handlePaste]);
 
-  // Handle auto-AI extraction on image change
   useEffect(() => {
+    let active = true;
     const autoExtract = async () => {
       if (!image) return;
       setIsAutoExtracting(true);
-
-      const service = new ColorExtractionService();
+      setAiColors([]);
+      setAiGradients([]);
 
       try {
-        const canvas = document.createElement("canvas");
-        canvas.width = image.width;
-        canvas.height = image.height;
-        const ctx = canvas.getContext("2d");
-        ctx?.drawImage(image, 0, 0);
-
-        const blob = await new Promise<Blob>((resolve) =>
-          canvas.toBlob((blob) => resolve(blob!), "image/jpeg", 0.8),
-        );
-        const file = new File([blob], "image.jpg", { type: "image/jpeg" });
-
-        const { colors, gradients } = await service.extractAll(file);
+        const { colors, gradients } = await extractImagePalette(image, 0.8);
+        if (!active) return;
 
         setAiColors(colors);
         setAiGradients(gradients);
@@ -89,16 +79,19 @@ export function ScreenshotBeautifier() {
           backgroundColor: colors[0] || prev.backgroundColor,
           gradientStart: gradients[0]?.start || prev.gradientStart,
           gradientEnd: gradients[0]?.end || prev.gradientEnd,
-          meshColors: colors.slice(0, 5),
+          meshColors: colors.length ? colors.slice(0, 5) : prev.meshColors,
         }));
       } catch (err) {
-        console.warn("Auto-extraction failed (Key might be missing):", err);
+        if (active) console.warn("Palette extraction failed:", err);
       } finally {
-        setIsAutoExtracting(false);
+        if (active) setIsAutoExtracting(false);
       }
     };
 
     autoExtract();
+    return () => {
+      active = false;
+    };
   }, [image]);
 
   return (
@@ -107,7 +100,11 @@ export function ScreenshotBeautifier() {
       <header className="z-30 flex h-16 shrink-0 items-center justify-between border-b border-orange-100/40 bg-white/60 px-8 backdrop-blur-2xl">
         <div className="flex items-center gap-3">
           <div className="h-7 w-7 overflow-hidden rounded-md bg-orange-500">
-            <img src="favicon.png" className="h-full w-full object-contain" alt="logo" />
+            <img
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.png`}
+              className="h-full w-full object-contain"
+              alt=""
+            />
           </div>
           <h1 className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-lg font-semibold text-transparent">
             Orange Snap
@@ -116,11 +113,12 @@ export function ScreenshotBeautifier() {
 
         <div className="flex items-center gap-4">
           <a
-            href="https://github.com/zhiyu1998/Orange-Snap"
+            href="https://github.com/hantongqing/screenshot-studio"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full p-2 text-gray-400 transition-colors hover:bg-gray-50 hover:text-gray-600"
-            title="View on GitHub"
+            title="在 GitHub 查看仓库"
+            aria-label="在 GitHub 查看仓库"
           >
             <Github size={20} />
           </a>

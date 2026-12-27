@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Dices, Loader2, Shuffle, Sparkles } from "lucide-react";
 import { Label } from "@/components/ui/label";
+import { usesLocalPalette } from "@/lib/color-extraction-service";
 import { ImageSettings, solidColorPresets } from "../../types";
 
 interface MeshControlsProps {
@@ -56,7 +57,7 @@ export const MeshControls = ({
             ) : (
               <Sparkles className="h-3 w-3" />
             )}
-            AI 提取
+            {usesLocalPalette ? "截图取色" : "AI 提取"}
           </Button>
           <Button
             variant="ghost"
@@ -99,7 +100,9 @@ export const MeshControls = ({
       {/* Mesh Specific Colors (AI/Results) */}
       {aiColors.length > 0 && (
         <div className="border-t border-gray-50 pt-2">
-          <p className="mb-2 px-1 text-[9px] text-gray-400">AI 建议色彩库</p>
+          <p className="mb-2 px-1 text-[9px] text-gray-400">
+            {usesLocalPalette ? "截图色彩库" : "AI 建议色彩库"}
+          </p>
           <div className="flex flex-wrap gap-2">
             {aiColors.map((color, i) => (
               <div

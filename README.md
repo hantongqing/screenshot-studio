@@ -2,6 +2,10 @@
 
 简洁、高级、专业的截图美化工作室，让你的截图瞬间拥有电影感 ✨
 
+[在线体验 Screenshot Studio](https://hantongqing.github.io/screenshot-studio/) · [原项目 Orange-Snap](https://github.com/zhiyu1998/Orange-Snap)
+
+GitHub Pages 版在浏览器中直接读取截图像素并提取配色，无需 API Key，截图无需上传。下方的 AI 配置适用于通过 Next.js 服务器运行的版本。
+
 Orange-Snap 已经从一个基础工具进化为了全屏工作台级的设计器，支持 3D 透视变换与 AI 智能配色，实现 100% 的“所见即所得”效果。
 
 ![](./images/image2.png)

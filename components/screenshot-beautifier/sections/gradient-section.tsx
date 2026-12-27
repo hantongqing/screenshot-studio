@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { usesLocalPalette } from "@/lib/color-extraction-service";
 import { Loader2, Sparkles } from "lucide-react";
 import { gradientPresets, ImageSettings } from "../types";
 
@@ -49,7 +50,7 @@ export const GradientSection = ({
       <div className="space-y-4 border-t border-gray-50 pt-4">
         <div className="flex items-center justify-between">
           <Label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-            AI 智能渐变
+            {usesLocalPalette ? "截图配色" : "AI 智能渐变"}
           </Label>
           <Button
             variant="ghost"
@@ -89,7 +90,7 @@ export const GradientSection = ({
             </div>
             <div className="rounded-xl border border-orange-100/50 bg-orange-50/50 p-3">
               <p className="text-center text-[10px] italic leading-relaxed text-orange-600/70">
-                AI 已根据截图氛围推荐最佳色彩过渡
+                {usesLocalPalette ? "渐变色来自截图中的主要颜色" : "AI 已根据截图氛围推荐最佳色彩过渡"}
               </p>
             </div>
           </div>

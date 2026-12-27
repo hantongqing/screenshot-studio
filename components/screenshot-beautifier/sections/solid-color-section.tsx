@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usesLocalPalette } from "@/lib/color-extraction-service";
 import { Loader2, Sparkles } from "lucide-react";
 import { ImageSettings, solidColorPresets } from "../types";
 
@@ -55,7 +56,7 @@ export const SolidColorSection = ({
       <div className="space-y-4 border-t border-gray-50 pt-4">
         <div className="flex items-center justify-between">
           <Label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-            AI 智能分析
+            {usesLocalPalette ? "截图取色" : "AI 智能分析"}
           </Label>
           <Button
             variant="ghost"
@@ -96,7 +97,7 @@ export const SolidColorSection = ({
             </div>
             <div className="rounded-xl border border-orange-100/50 bg-orange-50/50 p-3">
               <p className="text-center text-[10px] italic leading-relaxed text-orange-600/70">
-                AI 已根据截图光影自动提取色库
+                {usesLocalPalette ? "已在浏览器中提取截图颜色" : "AI 已根据截图光影自动提取色库"}
               </p>
             </div>
           </div>

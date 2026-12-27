@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usesLocalPalette } from "@/lib/color-extraction-service";
 import { Loader2, Shuffle, Sparkles } from "lucide-react";
 import { CompactSlider } from "../../compact-slider";
 import { SliderConfig } from "../../constants/shader-config";
@@ -65,7 +66,7 @@ export const ShaderControlsHeader = ({
         ) : (
           <Sparkles className="h-3 w-3" />
         )}
-        同步 AI 色彩
+        {usesLocalPalette ? "提取截图色彩" : "同步 AI 色彩"}
       </Button>
     </div>
   </div>
@@ -74,7 +75,9 @@ export const ShaderControlsHeader = ({
 // Shared color display component
 export const ShaderColorDisplay = ({ aiColors }: { aiColors: string[] }) => (
   <div className="space-y-3">
-    <p className="px-1 text-center text-[9px] text-gray-400">色彩配置 (AI 同步或预设)</p>
+    <p className="px-1 text-center text-[9px] text-gray-400">
+      {usesLocalPalette ? "截图色彩或预设" : "色彩配置 (AI 同步或预设)"}
+    </p>
     <div className="flex flex-wrap justify-center gap-2 px-1">
       {(aiColors.length > 0 ? aiColors : solidColorPresets.slice(0, 8).map((p) => p.color)).map(
         (color, i) => (
@@ -87,7 +90,7 @@ export const ShaderColorDisplay = ({ aiColors }: { aiColors: string[] }) => (
       )}
     </div>
     <p className="px-1 text-center text-[9px] italic leading-relaxed text-gray-600/60">
-      使用上方"同步 AI 色彩"将截图氛围注入着色器
+      {usesLocalPalette ? "提取截图色彩后即可应用" : '使用上方"同步 AI 色彩"将截图氛围注入着色器'}
     </p>
   </div>
 );

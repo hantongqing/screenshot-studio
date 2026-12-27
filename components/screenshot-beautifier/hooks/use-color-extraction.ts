@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ColorExtractionService } from "@/lib/color-extraction-service";
+import { extractImagePalette } from "@/lib/color-extraction-service";
 import { ImageSettings } from "../types";
 
 export interface UseColorExtractionProps {
@@ -42,25 +42,12 @@ export const useColorExtraction = ({
 
     setIsExtracting(true);
     try {
-      const canvas = document.createElement("canvas");
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const ctx = canvas.getContext("2d");
-      ctx?.drawImage(image, 0, 0);
-
-      const blob = await new Promise<Blob>((resolve) =>
-        canvas.toBlob((blob) => resolve(blob!), "image/jpeg", 0.9),
-      );
-
-      const file = new File([blob], "image.jpg", { type: "image/jpeg" });
-
-      const service = new ColorExtractionService();
-      const { colors, gradients } = await service.extractAll(file);
+      const { colors, gradients } = await extractImagePalette(image, 0.9);
 
       setAiColors(colors);
       setAiGradients(gradients);
-    } catch (error: any) {
-      console.error("Error extracting AI data:", error);
+    } catch (error) {
+      console.error("Palette extraction failed:", error);
     } finally {
       setIsExtracting(false);
     }
