@@ -35,7 +35,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
         env:
           HUSKY: '0'
-      - run: pnpm run build
+      - name: Build static demo
+        run: |
+          # The Pages build uses browser-side palette extraction instead of the server POST route.
+          mv app/api/extract-colors/route.ts "$RUNNER_TEMP/orange-snap-extract-colors.ts"
+          trap 'mv "$RUNNER_TEMP/orange-snap-extract-colors.ts" app/api/extract-colors/route.ts' EXIT
+          pnpm run build
         env:
           NEXT_PUBLIC_STATIC_DEMO: '1'
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}

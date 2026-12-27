@@ -11,8 +11,6 @@ const nextConfig = {
   ...(pagesBuild && {
     output: "export",
     basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
-    // Only include the TSX pages. The server's POST route stays available in regular builds.
-    pageExtensions: ["tsx"],
   }),
   eslint: {
     ignoreDuringBuilds: true,
